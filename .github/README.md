@@ -60,6 +60,11 @@ For huge public repositories you can adjust memory limit and even size of used t
 # Launching a standalone JAR file
 $ java -Xmx32M -jar reposilite-3.6.9.jar
 
+# Using JBang (uses your Java 21+ or downloads a JDK if none is found)
+$ jbang reposilite@dzikoysk/reposilite        # latest release
+$ jbang reposilite:3.6.9@dzikoysk/reposilite  # specific version
+$ jbang app install reposilite@dzikoysk/reposilite  # install as 'reposilite' command
+
 # Using the official Docker image
 $ docker pull dzikoysk/reposilite:3.6.9
 

@@ -32,6 +32,50 @@ To launch Reposilite with defined amount of RAM, use `-Xmx` parameter, for insta
 $ java -Xmx32M -jar reposilite.jar
 ```
 
+### Running with JBang
+
+With [JBang](https://www.jbang.dev) you do not have to download the JAR or install Java yourself.
+JBang downloads the Reposilite JAR and starts it with any Java 21 or newer that you have installed.
+If you do not have one, JBang downloads a JDK for you:
+
+```bash
+$ jbang reposilite@dzikoysk/reposilite
+```
+
+This runs the latest release. To run a specific version, put it after the alias name:
+
+```bash
+$ jbang reposilite:3.6.9@dzikoysk/reposilite
+```
+
+Pinning a version requires JBang 0.143 or newer.
+Arguments after the alias go to Reposilite, so all [parameters](general#parameters) work:
+
+```bash
+$ jbang reposilite:3.6.9@dzikoysk/reposilite --working-directory ./data --port 8080
+```
+
+To set a memory limit (see the recommended ranges above), use `--java-options` before the alias:
+
+```bash
+$ jbang --java-options -Xmx64M reposilite@dzikoysk/reposilite
+```
+
+To run Reposilite as a normal `reposilite` command, without the `jbang` prefix, install it as an app:
+
+```bash
+$ jbang app install reposilite@dzikoysk/reposilite
+$ reposilite --port 8080
+```
+
+To install a specific version, give the command name with `--name`:
+
+```bash
+$ jbang app install --name reposilite reposilite:3.6.9@dzikoysk/reposilite
+```
+
+The options you give to `jbang app install`, such as `--java-options -Xmx64M`, apply each time the command runs.
+
 ### Interactive CLI
 
 Reposilite exposes interactive console directly in a terminal and it awaits for an input.

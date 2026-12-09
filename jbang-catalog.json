@@ -1,0 +1,12 @@
+{
+  "aliases": {
+    "reposilite": {
+      "script-ref": "com.reposilite:reposilite:RELEASE:all@fatjar",
+      "description": "Reposilite - lightweight repository manager for Maven based artifacts in the JVM ecosystem",
+      "repositories": [
+        "https://maven.reposilite.com/releases"
+      ],
+      "java": "21+"
+    }
+  }
+}
